@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-            - run: |
+      - run: |
           ls -la
           for z in *.zip; do [ -f "$z" ] && unzip -o "$z"; done
           test -f src/main/java/thyron/Thyron.java || { echo "BRAK KODU MODA - wgraj ZIP z modem"; exit 1; }
