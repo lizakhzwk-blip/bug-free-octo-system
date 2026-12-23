@@ -5,7 +5,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o ThyronBots-mod-1.21.4.zip
+            - run: |
+          ls -la
+          for z in *.zip; do [ -f "$z" ] && unzip -o "$z"; done
+          test -f src/main/java/thyron/Thyron.java || { echo "BRAK KODU MODA - wgraj ZIP z modem"; exit 1; }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
       - uses: gradle/actions/setup-gradle@v4
