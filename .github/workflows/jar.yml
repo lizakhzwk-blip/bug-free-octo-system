@@ -1,0 +1,15 @@
+name: jar
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o ThyronBots-mod-1.21.4.zip
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.12' }
+      - run: gradle build --no-daemon
+      - uses: actions/upload-artifact@v4
+        with: { name: mod, path: build/libs/*.jar }
