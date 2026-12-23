@@ -6,9 +6,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          ls -la
-          for z in *.zip; do [ -f "$z" ] && unzip -o "$z"; done
-          test -f src/main/java/thyron/Thyron.java || { echo "BRAK KODU MODA - wgraj ZIP z modem"; exit 1; }
+          mkdir -p src/main/java/thyron src/main/resources
+          if [ -f Thyron.java ]; then mv Thyron.java Menu.java src/main/java/thyron/; fi
+          if [ -f fabric.mod.json ]; then mv fabric.mod.json src/main/resources/; fi
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
       - uses: gradle/actions/setup-gradle@v4
